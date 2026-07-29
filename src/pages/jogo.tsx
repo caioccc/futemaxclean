@@ -38,7 +38,7 @@ export default function JogoPage() {
         if (!res.ok) throw new Error("Falha ao carregar jogo");
         const data = await res.json();
         setDetails(data);
-      } catch (err) {
+      } catch {
         setError("Não foi possível carregar os detalhes do jogo.");
       } finally {
         setLoading(false);

@@ -1,7 +1,8 @@
 import * as cheerio from "cheerio";
 import axios from "axios";
 
-const BASE_URL = "https://futemax.cologne";
+const BASE_URL =
+  process.env.FUTEMAX_BASE_URL || "https://futemax.cologne";
 
 export interface MatchItem {
   title: string;

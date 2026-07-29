@@ -25,7 +25,23 @@ export default function HomePage() {
   const [matches, setMatches] = useState<Match[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchMatches = async () => {
+  useEffect(() => {
+    const initialFetch = async () => {
+      try {
+        const res = await fetch("/api/matches");
+        const data = await res.json();
+        setMatches(data);
+      } catch {
+        console.error("Erro ao carregar jogos");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initialFetch();
+  }, []);
+
+  const refresh = async () => {
     setLoading(true);
     try {
       const res = await fetch("/api/matches");
@@ -38,10 +54,6 @@ export default function HomePage() {
     }
   };
 
-  useEffect(() => {
-    fetchMatches();
-  }, []);
-
   return (
     <Container size="xl" py="md">
       <Group justify="space-between" mb="lg">
@@ -49,7 +61,7 @@ export default function HomePage() {
         <Button
           leftSection={<IconRefresh size={18} />}
           variant="light"
-          onClick={fetchMatches}
+          onClick={refresh}
           loading={loading}
         >
           Atualizar

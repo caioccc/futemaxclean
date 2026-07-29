@@ -5,3 +5,5 @@ services:
     ports:
       - "3000:3000"
     restart: unless-stopped
+    environment:
+      - FUTEMAX_BASE_URL=${FUTEMAX_BASE_URL:-https://futemax.cologne}

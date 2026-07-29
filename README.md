@@ -105,6 +105,20 @@ npm run lint
 
 ---
 
+## Variáveis de Ambiente
+
+| Variável | Obrigatório | Padrão | Descrição |
+|---|---|---|---|
+| `FUTEMAX_BASE_URL` | Não | `https://futemax.cologne` | URL base do site de origem dos jogos |
+
+Crie um arquivo `.env` na raiz do projeto (ou copie de `.env.example`):
+
+```bash
+cp .env.example .env
+```
+
+---
+
 ## Docker
 
 ### Build da imagem
