@@ -1,36 +1,177 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FuteMAX Clean
 
-## Getting Started
+Aplicação web limpa, moderna e responsiva para listar os jogos do dia do [FuteMAX](https://futemax.cologne/) e assisti-los diretamente, livre de popups, redirecionamentos e anúncios.
 
-First, run the development server:
+---
+
+## Stack
+
+| Camada | Tecnologia |
+|---|---|
+| Framework | Next.js 16 (Pages Router) |
+| Linguagem | TypeScript |
+| UI | Mantine UI v9 |
+| Scraping | Cheerio + Axios |
+| Ícones | Tabler Icons |
+| Container | Docker |
+
+---
+
+## Arquitetura
+
+```
+┌─────────────┐    ┌──────────────────┐    ┌───────────────────┐
+│  Navegador   │───▶│  Next.js Server  │───▶│  futemax.cologne  │
+│  (React)     │◀───│  (API Routes)    │◀───│  (HTML)           │
+└─────────────┘    └──────────────────┘    └───────────────────┘
+                          │
+                    ┌─────┴─────┐
+                    │ scraper.ts│
+                    │ (Cheerio) │
+                    └───────────┘
+```
+
+### Fluxo
+
+1. O front-end em React faz requisições para as **API Routes** internas do Next.js.
+2. As API Routes chamam o **scraper**, que faz fetch do HTML do FuteMAX e extrai os dados com **Cheerio**.
+3. Os dados são retornados como JSON para o front-end, que renderiza os cards e o player.
+
+---
+
+## Rotas
+
+| Rota | Descrição |
+|---|---|
+| `/` | Home — grid com os jogos do dia |
+| `/jogo?url=...` | Página do jogo com player |
+| `GET /api/matches` | JSON com lista de jogos |
+| `GET /api/match-details?url=...` | JSON com título e opções de stream |
+
+---
+
+## Scraper
+
+O scraper está em [`src/lib/scraper.ts`](src/lib/scraper.ts) e possui duas funções principais:
+
+### `getTodayMatches()`
+
+- Faz fetch da página inicial do FuteMAX.
+- Extrai links com imagens (título, slug, thumbnail).
+- Fallback: busca textos no padrão `"time A x time B"` em `div`, `section`, `article`.
+
+### `getMatchDetails(matchUrl)`
+
+- Faz fetch da página do jogo.
+- Extrai o título (`<h1>`).
+- Extrai as opções de stream do seletor `.btn-player .btn-style.btn[data-src]`.
+- Fallback: busca o iframe dentro de `#tela`.
+
+---
+
+## Desenvolvimento
+
+### Pré-requisitos
+
+- Node.js 20+
+- npm
+
+### Instalar dependências
+
+```bash
+npm install
+```
+
+### Rodar em desenvolvimento
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build de produção
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+### Lint
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Docker
 
-## Deploy on Vercel
+### Build da imagem
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+docker build -t futemax-clean .
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Executar container
+
+```bash
+docker run -p 3000:3000 futemax-clean
+```
+
+### Docker Compose
+
+```bash
+docker compose up -d
+```
+
+Acesse [http://localhost:3000](http://localhost:3000).
+
+### Parar
+
+```bash
+docker compose down
+```
+
+---
+
+## Deploy
+
+### Fly.io
+
+```bash
+fly launch --image futemax-clean
+fly deploy
+```
+
+### Railway
+
+Conecte o repositório GitHub e a plataforma detecta automaticamente o Dockerfile.
+
+### VPS
+
+```bash
+docker build -t futemax-clean .
+docker save futemax-clean | ssh usuario@vps 'docker load'
+ssh usuario@vps 'docker run -d -p 3000:3000 futemax-clean'
+```
+
+---
+
+## Estrutura de arquivos
+
+```
+src/
+├── components/
+│   └── StreamPlayer.tsx    # Player com opções de stream e iframe
+├── lib/
+│   └── scraper.ts          # Serviço de scraping (Cheerio + Axios)
+└── pages/
+    ├── api/
+    │   ├── matches.ts       # GET /api/matches
+    │   └── match-details.ts # GET /api/match-details
+    ├── _app.tsx             # Custom App com MantineProvider
+    ├── _document.tsx        # Custom Document HTML
+    ├── index.tsx            # Home — grid de jogos
+    └── jogo.tsx             # Página do jogo com player
+```
