@@ -20,7 +20,7 @@ export default function Document() {
           name="keywords"
           content="futebol, jogos ao vivo, futemax, premier league, libertadores, copa do brasil, brasileirão, champions league"
         />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="author" content="FuteMAX Clean" />
 
         <meta property="og:type" content="website" />
@@ -66,12 +66,15 @@ export default function Document() {
           sizes="16x16"
           href="/favicon-16x16.png"
         />
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="/apple-touch-icon.png"
-        />
+        <link rel="manifest" href="/manifest.json" />
         <link rel="manifest" href="/site.webmanifest" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="FuteMAX Clean" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="application-name" content="FuteMAX Clean" />
       </Head>
       <body style={{ backgroundColor: "#101113", color: "#fff" }}>
         <Main />

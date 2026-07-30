@@ -22,7 +22,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
       .map(
         (m) => `
     <url>
-      <loc>${SITE_URL}/jogo?url=${encodeURIComponent(escapeXml(m.slug))}</loc>
+      <loc>${SITE_URL}/jogo?url=${escapeXml(encodeURIComponent(m.slug))}</loc>
       <lastmod>${now}</lastmod>
       <changefreq>hourly</changefreq>
       <priority>0.8</priority>
@@ -40,12 +40,6 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     <lastmod>${now}</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>${SITE_URL}/jogo</loc>
-    <lastmod>${now}</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.5</priority>
   </url>${matchUrls}
 </urlset>`;
 

@@ -1,1 +1,52 @@
-{"name":"","short_name":"","icons":[{"src":"/android-chrome-192x192.png","sizes":"192x192","type":"image/png"},{"src":"/android-chrome-512x512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#ffffff","background_color":"#ffffff","display":"standalone"}
+{
+  "name": "FuteMAX Clean",
+  "short_name": "FuteMAX",
+  "description": "Assista aos jogos de futebol de hoje ao vivo, sem anúncios, popups ou redirecionamentos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#101113",
+  "background_color": "#101113",
+  "lang": "pt-BR",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "⚽ Jogos de Hoje",
+      "short_name": "Jogos Hoje",
+      "description": "Veja a lista completa dos jogos de futebol de hoje",
+      "url": "/?filter=hoje",
+      "icons": [
+        {
+          "src": "/android-chrome-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "🔥 Principais Clássicos",
+      "short_name": "Clássicos",
+      "description": "Veja os principais jogos em destaque",
+      "url": "/?filter=destaques",
+      "icons": [
+        {
+          "src": "/android-chrome-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
