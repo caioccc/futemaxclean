@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "FuteMAX Clean",
+  "name_for_model": "futemax_clean",
+  "description_for_human": "Assista aos jogos de futebol de hoje ao vivo, sem anúncios.",
+  "description_for_model": "Platform that lists today's football/soccer matches and provides clean ad-free live stream access. Use this to find live football matches and their streaming options.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://futemaxclean.vercel.app/sitemap.xml"
+  },
+  "logo_url": "https://futemaxclean.vercel.app/og-image.png",
+  "contact_email": "",
+  "legal_info_url": ""
+}

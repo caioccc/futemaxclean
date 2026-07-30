@@ -1,0 +1,24 @@
+# FuteMAX Clean
+> Assista aos jogos de futebol de hoje ao vivo, sem anúncios, popups ou redirecionamentos.
+
+## Sobre
+Plataforma web que lista todos os jogos de futebol do dia e oferece acesso direto à transmissão ao vivo em uma interface limpa e responsiva.
+
+## Stack
+- Next.js 16 (Pages Router)
+- TypeScript
+- Mantine UI v9
+- Cheerio (web scraping)
+
+## Links
+- Site: https://futemaxclean.vercel.app
+- Jogos do dia: https://futemaxclean.vercel.app
+- Página de transmissão: https://futemaxclean.vercel.app/jogo?url={url-do-jogo}
+
+## Funcionalidades
+- Listagem de todos os jogos de futebol do dia
+- Player de vídeo embutido sem anúncios
+- Opções múltiplas de transmissão por jogo
+- Modo escuro nativo
+- Compartilhamento via WhatsApp e Web Share API
+- Design responsivo para mobile e desktop
