@@ -3,6 +3,7 @@ import {
   Anchor,
   Box,
   Container,
+  Group,
   Loader,
   Paper,
   Text,
@@ -11,6 +12,7 @@ import {
 import { IconArrowLeft } from "@tabler/icons-react";
 import { useRouter } from "next/router";
 import StreamPlayer from "@/components/StreamPlayer";
+import ShareButtons from "@/components/ShareButtons";
 
 interface MatchDetails {
   title: string;
@@ -84,6 +86,12 @@ export default function JogoPage() {
             {details.title}
           </Title>
           <StreamPlayer options={details.options} matchTitle={details.title} />
+          <Group justify="center" mt="lg">
+            <ShareButtons
+              title={details.title}
+              url={typeof window !== "undefined" ? window.location.href : ""}
+            />
+          </Group>
         </>
       )}
     </Container>

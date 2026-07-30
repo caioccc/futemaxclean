@@ -13,6 +13,8 @@ import {
 } from "@mantine/core";
 import { IconRefresh } from "@tabler/icons-react";
 import { useRouter } from "next/router";
+import VisitorCounter from "@/components/VisitorCounter";
+import ShareButtons from "@/components/ShareButtons";
 
 interface Match {
   title: string;
@@ -55,10 +57,16 @@ export default function HomePage() {
   };
 
   return (
+    <>
     <Container size="xl" py="md">
       <Group justify="space-between" mb="lg">
         <Title order={2}>FuteMAX Clean</Title>
-        <Button
+        <Group>
+          <ShareButtons
+            title="FuteMAX Clean - Assista aos Jogos de Hoje Sem Anúncios"
+            url="https://futemaxclean.vercel.app/"
+          />
+          <Button
           leftSection={<IconRefresh size={18} />}
           variant="light"
           onClick={refresh}
@@ -66,6 +74,7 @@ export default function HomePage() {
         >
           Atualizar
         </Button>
+        </Group>
       </Group>
 
       {loading ? (
@@ -114,5 +123,8 @@ export default function HomePage() {
         </SimpleGrid>
       )}
     </Container>
+
+    <VisitorCounter />
+    </>
   );
 }
